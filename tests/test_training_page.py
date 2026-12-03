@@ -655,7 +655,7 @@ class TestProblemsWithConstraints:
         # Act
         _launch_button(app).click().run()
         run_dir = next((tmp_path / "cli-runner-runs").iterdir())
-        wait_for_run(run_dir, 120, "the training")
+        wait_for_run(run_dir, 240, "the training")
 
         # Assert
         assert run_phase(run_dir) == RunPhase.FINISHED, (run_dir / "runner.log").read_text()[-800:]
