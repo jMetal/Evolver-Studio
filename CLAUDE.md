@@ -22,12 +22,11 @@ Evolver-Studio serves two purposes, not only meta-optimization:
 Tutorials for both (interactive, in the app) are catalogued in `evolver_studio/tutorials.py`, each
 paired with the tutorials of Evolver's documentation (`docs/tutorials/`) that cover the same ground.
 
-This file documents the intended architecture agreed on before implementation started. A first,
-deliberately minimal prototype now lives in the repo (`app.py`, `evolver_studio/`): it drives Evolver's
-`org.uma.evolver.cli.training.TrainingRunnerMain` (documented in Evolver's
-`docs/utilities/cli_tools.rst`) to run the single ZDT4 training case, as a smoke test of the
-request/status/results contract before building the full MVP surface below. Expect this file's
-architecture sections to be corrected/expanded as more of the real code lands.
+The architecture below was agreed on before implementation started, and the app now implements
+it: `app.py` and the pages in `app_pages/` are the Streamlit UI, and `evolver_studio/` holds the
+rest (the catalogue, the request/status/results contract with Evolver's command-line tools,
+documented in Evolver's `docs/utilities/cli_tools.rst`, and the analysis). The planned operations
+below are kept as the design they were; the code is the reference for how each one ended up.
 
 Evolver lives in its own repository, <https://github.com/jMetal/Evolver>. The app only needs
 Evolver's release jar, never a checkout: no local paths (to an Evolver checkout or anything else) may
