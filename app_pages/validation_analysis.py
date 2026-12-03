@@ -115,4 +115,4 @@ with next(tabs):
 with next(tabs):
     validation_view.render_cost(runs, study_id)
 with next(tabs):
-    validation_view.render_runs_and_details(study, runs)
+    validation_view.render_runs_and_details(study, runs, WORKING_DIRECTORY)

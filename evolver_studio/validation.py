@@ -371,7 +371,7 @@ def collect_runs(study_directory: Path, working_directory: Path) -> pd.DataFrame
     if manifest is None:
         return pd.DataFrame()
     studio_indicators = [n for n in manifest.get("indicators", []) if _computed_by_studio(n)]
-    reference_fronts = _reference_fronts_by_problem(manifest)
+    reference_fronts = reference_fronts_by_problem(manifest)
     tables = []
     for job in manifest["jobs"]:
         output = _job_output(study_directory, job["directory"])
@@ -495,7 +495,7 @@ def read_study_reference_front(
     manifest: dict, problem: str, working_directory: Path
 ) -> pd.DataFrame | None:
     """The reference front of a problem of a study, with columns f1, f2, ...; None if missing."""
-    file = _reference_fronts_by_problem(manifest).get(problem)
+    file = reference_fronts_by_problem(manifest).get(problem)
     return _read_objectives(working_directory / file) if file else None
 
 
@@ -527,7 +527,7 @@ def _column(name: str) -> str:
     return indicator.short_name if indicator is not None else name
 
 
-def _reference_fronts_by_problem(manifest: dict) -> dict[str, str]:
+def reference_fronts_by_problem(manifest: dict) -> dict[str, str]:
     """The reference front of each problem, by its label in the jobs (e.g. "DTLZ2(12, 2)")."""
     return {
         StudyProblem(p["name"], tuple(p.get("arguments") or ()), p["referenceFront"]).label: p[

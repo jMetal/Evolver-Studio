@@ -88,6 +88,15 @@ Works with Evolver 3.0.
   for them, the tuned configuration must say how it handles them, and ICMOP and CEP are the default
   indicators. The analysis has a **Feasibility** tab (in how many runs each algorithm found feasible
   solutions); the hypervolume, the fronts and the attainment use only the feasible solutions.
+- The files for **SAES** follow its version 2 (now at https://github.com/saes-suite/saes), which no
+  longer reads the two CSV files of version 1. *Runs & details* has two buttons:
+  - **Indicators for SAES**: one CSV, a row per run and indicator, with the columns `algorithm`,
+    `instance`, `metric`, `run_id`, `value` and `maximize`, the dataset `saes.load` reads;
+  - **Fronts for SAES** (new): every front of every run and the reference front of each problem,
+    as SAES's `pareto` plugin reads them (`pareto.load_csv`) for its attainment surfaces, EAF
+    differences with the KS test, and coverage. A study whose problems have different numbers of
+    objectives gets a CSV for each, in a zip; on a problem with constraints, only the feasible
+    solutions. It is written when the button is pressed.
 
 ### Installation
 

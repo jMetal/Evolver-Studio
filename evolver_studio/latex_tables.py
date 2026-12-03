@@ -1,6 +1,6 @@
 """The tables of a validation study as LaTeX: the Wilcoxon pivot table and the ranking.
 
-The Wilcoxon pivot table has the layout of SAES's (https://github.com/jMetal/SAES), the one
+The Wilcoxon pivot table has the layout of SAES's (https://github.com/saes-suite/saes), the one
 Evolver's `scripts/wilcoxon_pivot_tables.py` makes: one row per problem and one column per
 algorithm, the pivot (the tuned configuration) last; each cell the median of the indicator with its
 interquartile range as a subscript; the best and the second-best median of each problem shaded dark

@@ -253,7 +253,9 @@ class TestRunAStudy:
         assert len(next(d for d in app.dataframe if "Seed" in d.value.columns).value) == 20
         labels = [button.proto.label for button in app.get("download_button")]
         assert "Download the table (LaTeX)" in labels
-        assert "Results for SAES (CSV)" in labels
+        assert "Indicators for SAES (CSV)" in labels
+        # ZDT1 has two objectives and DTLZ2 three: a CSV of fronts for each, in a zip
+        assert "Fronts for SAES (ZIP)" in labels
 
 
 class TestProblemsWithConstraints:

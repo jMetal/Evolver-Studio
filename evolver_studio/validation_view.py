@@ -17,7 +17,12 @@ from evolver_studio.attainment import attainment_surfaces, eaf_differences
 from evolver_studio.catalogue import is_maximized
 from evolver_studio.figure_export import render_chart
 from evolver_studio.latex_tables import ranking_table, wilcoxon_pivot_table
-from evolver_studio.saes_export import saes_metrics, saes_results
+from evolver_studio.saes_export import (
+    SAES_URL,
+    fronts_in_one_csv,
+    saes_fronts_file,
+    saes_indicators,
+)
 from evolver_studio.validation import (
     StudyInfo,
     read_study_front,
@@ -658,8 +663,8 @@ def render_cost(runs: pd.DataFrame, study_id: str) -> None:
     st.dataframe((table / 1000).style.format("{:.2f} s"), width="stretch")
 
 
-def render_runs_and_details(study: StudyInfo, runs: pd.DataFrame) -> None:
-    """How the study was made, and every run, to download."""
+def render_runs_and_details(study: StudyInfo, runs: pd.DataFrame, working_directory: Path) -> None:
+    """How the study was made, and every run, to download, also as the files SAES reads."""
     manifest = study.manifest
     st.markdown(
         f"**Budget**: population {manifest['populationSize']}, {manifest['maxEvaluations']:,} "
@@ -691,22 +696,29 @@ def render_runs_and_details(study: StudyInfo, runs: pd.DataFrame) -> None:
         on_click="ignore",
     )
     downloads[1].download_button(
-        "Results for SAES (CSV)",
-        saes_results(runs).to_csv(index=False),
-        file_name=f"{study.study_id}_saes_results.csv",
+        "Indicators for SAES (CSV)",
+        saes_indicators(runs).to_csv(index=False),
+        file_name=f"{study.study_id}_saes_indicators.csv",
         mime="text/csv",
-        key=f"validation_analysis_saes_results_{study.study_id}",
+        key=f"validation_analysis_saes_indicators_{study.study_id}",
         on_click="ignore",
-        help="One row per run and indicator, the file SAES reads with -ds.",
+        help=f"One row per run and indicator, the dataset [SAES]({SAES_URL}) loads "
+        "(`saes.load`) for its statistical tests.",
     )
+    one_csv = fronts_in_one_csv(study.manifest, working_directory)
     downloads[2].download_button(
-        "Metrics for SAES (CSV)",
-        saes_metrics(runs).to_csv(index=False),
-        file_name=f"{study.study_id}_saes_metrics.csv",
-        mime="text/csv",
-        key=f"validation_analysis_saes_metrics_{study.study_id}",
+        "Fronts for SAES (CSV)" if one_csv else "Fronts for SAES (ZIP)",
+        lambda: saes_fronts_file(
+            study.directory, study.manifest, runs, working_directory, as_zip=not one_csv
+        ),
+        file_name=f"{study.study_id}_saes_fronts.{'csv' if one_csv else 'zip'}",
+        mime="text/csv" if one_csv else "application/zip",
+        key=f"validation_analysis_saes_fronts_{study.study_id}",
         on_click="ignore",
-        help="Whether each indicator is maximized, the file SAES reads with -ms.",
+        help=f"Every front of every run, and the reference fronts, as the `pareto` plugin of "
+        f"[SAES]({SAES_URL}) loads them (`pareto.load_csv`) for its attainment surfaces, EAF "
+        "differences and coverage; only the feasible solutions on a problem with constraints"
+        + ("." if one_csv else "; a CSV per number of objectives."),
     )
     downloads[3].download_button(
         "study.yaml",

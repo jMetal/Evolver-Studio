@@ -284,8 +284,8 @@ def _render_reporting(jar: Path) -> None:
         "- the **critical difference plot** and the **ranking** table (tab *Ranking*), if the "
         "problems are enough to rank;\n"
         "- the **fronts** or the **attainment** differences of a problem worth showing;\n"
-        "- and, for anyone who wants to check it with SAES, the study's **results and metrics "
-        "files** (tab *Runs & details*).\n\n"
+        "- and, for anyone who wants to check it with SAES, the study's **indicator values and "
+        "fronts** in the files SAES reads (tab *Runs & details*).\n\n"
         "Every chart has PNG and PDF buttons, and every table a LaTeX or CSV one. The study is "
         "listed in Validation analysis like any other:"
     )

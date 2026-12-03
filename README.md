@@ -33,8 +33,8 @@ analyze the results with the statistics a paper needs — without writing Java o
 - **Statistics ready for a paper.** Wilcoxon tests with Holm or Benjamini-Hochberg corrections,
   Vargha-Delaney A12 effect sizes, Friedman, aligned Friedman and Quade tests with Demšar's
   critical difference plots, a Bayesian signed-rank test, attainment surfaces and EAF differences;
-  tables in LaTeX, every chart in PNG or PDF, and the files [SAES](https://github.com/jMetal/SAES)
-  reads.
+  tables in LaTeX, every chart in PNG or PDF, and the indicator values and fronts in the files
+  [SAES](https://github.com/saes-suite/saes) reads.
 - **Problems with constraints.** 127 of them, from benchmarks and real-world suites: every
   algorithm runs with its parameter space for them, a training chooses how they are handled, and
   the results tell whether a run found feasible solutions, besides how good they are.
