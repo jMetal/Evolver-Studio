@@ -6,7 +6,14 @@ version works with.
 
 ## 0.1.0 (unreleased)
 
-Works with Evolver 2.7.
+Works with Evolver 3.0.
+
+### Evolver 3.0
+
+- The app runs **Evolver 3.0**, which is Evolver 2.7 on jMetal 8.0.1: the parameter spaces, default
+  configurations, problems and resources are those of 2.7. jMetal 8.0.1 fixes RE41, which rounded
+  its continuous variables, so its results are not comparable with those of trainings and
+  validation studies made with earlier versions.
 
 ### Evolver 2.7
 

@@ -105,6 +105,8 @@ below; revisit and reorder as real usage surfaces new ones.
   The pages live in `app_pages/`: Streamlit serves a folder called `pages/` by itself, without the
   menu.
 
+- **Moved to Evolver 3.0 (December 2026)**: the resources come from tag `v3.0`. Evolver 3.0 is 2.7
+  on jMetal 8.0.1, so the catalogue does not change.
 - **Moved to Evolver 2.7 (November 2026)**: the resources come from tag `v2.7`, and the catalogue
   has, for each algorithm, its parameter space and default configuration for problems with
   constraints (Evolver 2.6), and the indicators ICMOP and CEP.
@@ -240,7 +242,7 @@ Evolver's own scripts (`validation_stats.py`: medians and IQR, Wilcoxon rank-sum
 - Tests for the parameter-space explorer once Phase 2 lands. *(Explorer itself shipped; Streamlit
   `AppTest` coverage exists for the Tutorials and Explore pages, see `tests/test_tutorials.py` and
   `tests/test_explore_*.py`.)*
-- Track Evolver's releases: the app is built against Evolver 2.7 (`evolver_client.EVOLVER_VERSION`)
+- Track Evolver's releases: the app is built against Evolver 3.0 (`evolver_client.EVOLVER_VERSION`)
   and follows stable releases only; moving to a newer release is the `/bump-evolver` command
   (bumping that constant, `make sync-resources`, `/sync-catalogue` and the drift-detection tests).
   Work against a `develop` jar set by `EVOLVER_JAR` goes on an `experiment/*` branch. The rename
