@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "evolver-studio"
-version = "1.0.0"
+version = "1.1.0.dev0"
 description = "Streamlit GUI and analysis tool for Evolver"
 requires-python = ">=3.11"
 # Minimum versions: those the tests have passed with. There are no upper bounds: the continuous
