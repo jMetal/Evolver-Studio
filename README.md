@@ -143,7 +143,7 @@ time:
 
 | Evolver-Studio | Evolver |
 |---|---|
-| 1.0.0 (in preparation) | 3.0 |
+| 1.0.0 | 3.0 |
 
 ## Installation
 
@@ -244,7 +244,7 @@ Code and commits follow [CODING_GUIDELINES.md](CODING_GUIDELINES.md) and
 
 ## Roadmap
 
-Evolver-Studio 1.0 will be released with Evolver 3.0. After it: the tutorials still planned, a
+Evolver-Studio 1.0 was released with Evolver 3.0. Next: the tutorials still planned, a
 Docker image, and comparisons of several trainings. See [ROADMAP.md](ROADMAP.md).
 
 ## Citation
